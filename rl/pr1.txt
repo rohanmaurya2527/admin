@@ -1,0 +1,19 @@
+'''
+Implement Basic RL environment to demonstrate interaction b/w agent & environment.
+An agent is placed in environment that was 5 positions. Agent starts at position 0 &
+attempts to reach position 4. It can perform 2 action i.e. move left & right.
+'''
+state=0
+goal=4
+while state!=goal:
+    print("Current State:",state)
+    action=input("Enter Left/Right:").lower()
+    if action=="left" and state>0:
+        state-=1
+    elif action=="right" and state<4:
+        state+=1
+    else:
+        print("Invalid Action")
+    print("Action:",action)
+    print("New State:",state)
+print("Goal State reached")
