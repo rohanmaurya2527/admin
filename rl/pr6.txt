@@ -35,5 +35,6 @@ elif choice==2:
 else:
     print("Invalid Choice")
 
-print("Door:",door)
-print("Reward:",reward)
+if reward!=0:
+    print("Door:",door)
+    print("Reward:",reward)
