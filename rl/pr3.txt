@@ -1,0 +1,33 @@
+'''
+Implement interaction cycle b/w agent and its environment.
+(Use scenario of Prac 2[rewards.py])
+'''
+def environment(state,action):
+    new_state=state
+    if action=="right" and new_state<4:
+        new_state=state+1
+        reward=-1
+    elif action=="left" and new_state>0:
+        new_state=state-1
+        reward=-1
+    else:
+        reward=-5
+    if new_state==4:
+        done=True
+        reward=10
+    else:
+        done=False
+    return new_state,reward,done
+state=0
+done=False
+total_reward=0
+while not done:
+    print("Current State:",state)
+    action=input("Enter Left/Right:").lower()
+    state,reward,done=environment(state,action)
+    total_reward+=reward
+    print("Action:",action)
+    print("New State:",state)
+    print("Immediate Reward:",reward)
+    print("Total Reward:",total_reward)
+    print("Goal State:",done)
