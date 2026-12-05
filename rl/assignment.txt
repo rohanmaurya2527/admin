@@ -1,0 +1,82 @@
+'''
+Agent moves through 8 different positions numbered from 0 to 7.
+Initial State=2 and goal state=7
+Rewards:
+Valid Movement=-2,
+Invalid Movement=-5,
+Goal Reward=30
+Agent performs following actions:
+[Right,Right,Left,Left,Left,Left,Left,
+Right,Right,Right,Right,Right]
+Calculate State & Reward received after every action
+Calculate No. of Valid & Invalid movements, Total Rewards, No. of Time States 
+and No. of Step required to reach the goal.
+'''
+
+
+policy = [
+    "right", "right", "left", "left",
+    "left", "left", "left",
+    "right", "right", "right",
+    "right", "right"
+]
+
+state = 2
+goal = 7
+
+steps = 0
+valid_movement = 0
+invalid_movement = 0
+total_reward = 0
+
+while state != goal:
+
+    for action in policy:
+
+        if state == goal:
+            break
+
+        print("\nCurrent State:", state)
+
+        steps += 1
+
+        if action == "right" and state < 7:
+            state += 1
+            reward = -2
+            valid_movement += 1
+
+        elif action == "left" and state > 0:
+            state -= 1
+            reward = -2
+            valid_movement += 1
+
+        else:
+            reward = -5
+            invalid_movement += 1
+
+        if state == goal:
+            reward = 30
+
+        total_reward += reward
+
+        print("Action:", action)
+        print("New State:", state)
+        print("Step:", steps)
+        print("Immediate Reward:", reward)
+        print("Total Reward:", total_reward)
+
+        if state == goal:
+            print("\nGoal Reached!!!")
+            break
+
+
+print("\n========== FINAL RESULTS ==========")
+print("Initial State: 2")
+print("Final State:", state)
+print("Goal State:", goal)
+print("Total No. of Steps:", steps)
+print("Total No. of Time Steps:", steps)
+print("Total Valid Movements:", valid_movement)
+print("Total Invalid Movements:", invalid_movement)
+print("Total Reward:", total_reward)
+print("Goal Reached:", state == goal)
