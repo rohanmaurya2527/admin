@@ -1,0 +1,39 @@
+'''
+Implement a grid based RL environment where agent navigates
+from fixed location to goal state. Agent is placed in environment
+consist of 16 positions. Agent starts at position 0 and attempts to reach position 16.
+'''
+def grid(state):
+    for i in range(16):
+        if i == state:
+            print(" R ",end=" ")
+        elif i == 15:
+            print(" G ",end=" ")
+        else:
+            print(f"{i:2}",end=" ")
+        if (i+1)%4==0:
+            print()
+state=0
+goal=15
+steps=0
+while state!=goal:
+    steps+=1
+    print("Current State",state)
+    grid(state)
+    cols=state%4
+    rows=state//4
+    action=input("Enter UP/DOWN/LEFT/RIGHT:").lower()
+    if action=="up" and rows>0:
+        state-=4
+    elif action=="down" and rows<3:
+        state+=4
+    elif action=="right" and cols<3:
+        state+=1
+    elif action=="left" and cols>0:
+        state-=1
+    else:
+        state=state
+        print("Invalid State")
+    print("Next State:",state)
+    grid(state)
+print(f"Goal State reached in {steps} steps")
