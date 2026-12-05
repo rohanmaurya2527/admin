@@ -1,0 +1,39 @@
+'''
+Demonstrate difference between exploration and exploitation
+Exploration: Trying out different available actions to find best known action
+Exploitation: Trying out best known action continuosly
+
+Q. Agent is provided with 4 doors. Prev Observation suggest following rewards:
+Door -> Reward
+1 -> 10
+2 -> 25
+3 -> 5
+4 -> 15 
+'''
+
+import random
+rewards={
+    "Door 1" : 10,
+    "Door 2" : 25,
+    "Door 3" : 5,
+    "Door 4" : 15
+}
+reward=0
+print("1. Explore")
+print("2. Exploit")
+choice=int(input("Enter Mode:"))
+if choice==1:
+    print("Explore Mode")
+    door=random.choice(list(rewards.keys()))
+    reward=rewards[door]
+
+elif choice==2:
+    print("Exploit Mode")
+    door=max(rewards,key=rewards.get)
+    reward=rewards[door]
+
+else:
+    print("Invalid Choice")
+
+print("Door:",door)
+print("Reward:",reward)
