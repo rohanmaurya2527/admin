@@ -1,0 +1,36 @@
+Prac 1: Docker Basic Commands
+
+List out Containers and Images
+PS C:\Users\User10> docker ps -a
+PS C:\Users\User10> docker images -a
+
+Pull/Create Images:
+PS C:\Users\User10> docker pull ubuntu
+PS C:\Users\User10> docker pull nginx
+
+Run Ubuntu & Nginx Container:
+PS C:\Users\User10> docker run -it --name ubuntu-container ubuntu bash
+PS C:\Users\User10> docker run -d --name myweb nginx
+
+Creating, Running and Deleting Container:
+PS C:\Users\User10> docker start webserver
+PS C:\Users\User10> docker stop webserver 
+PS C:\Users\User10> docker rm webserver
+PS C:\Users\User10> docker run -d --name webserver -p 8080:80 nginx
+Show Images- PS C:\Users\User10> docker images -a
+
+Delete image
+PS C:\Users\User10> docker rm ubuntu-container
+Verify Delete: PS C:\Users\User10> docker ps -a
+PS C:\Users\User10> docker rmi ubuntu
+Verify Delete: PS C:\Users\User10> docker images -a
+
+Show Containers- PS C:\Users\User10> docker ps -a
+
+Creating, Running and Deleting Container:
+PS C:\Users\User10> docker start webserver
+PS C:\Users\User10> docker stop webserver 
+PS C:\Users\User10> docker rm webserver
+PS C:\Users\User10> docker run -d --name webserver -p 8080:80 nginx
+Show Images- PS C:\Users\User10> docker images -a
+
